@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ORENGE KOP — Concept C: ボールドオレンジ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@200;300;400&family=Noto+Sans+JP:wght@200;300;400;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --orange: #e85f18;
+      --orange-dk: #c04c0e;
+      --black: #0e0a06;
+      --off-black: #1a1208;
+      --white: #faf6f0;
+      --muted: rgba(250,246,240,.55);
+      --line-light: rgba(250,246,240,.12);
+      --line-dark: rgba(14,10,6,.12);
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--black); color: var(--white); font-family: 'Noto Sans JP', sans-serif; font-weight: 300; overflow-x: hidden; }
+
+    /* ── NAV ── */
+    nav { position: fixed; inset: 0 0 auto 0; z-index: 200; background: var(--orange); display: flex; align-items: center; justify-content: space-between; padding: 0 52px; height: 58px; }
+    .logo { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: .18em; color: #fff; text-decoration: none; }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { font-size: 11px; letter-spacing: .16em; color: rgba(255,255,255,.75); text-decoration: none; transition: color .25s; }
+    .nav-links a:hover { color: #fff; }
+    .nav-btn { font-size: 10px; letter-spacing: .2em; background: var(--black); color: var(--orange); border: none; padding: 10px 22px; cursor: pointer; font-family: inherit; transition: .3s; }
+    .nav-btn:hover { background: var(--off-black); }
+
+    /* ── HERO ── */
+    #hero { min-height: 100vh; padding-top: 58px; display: grid; grid-template-columns: 1fr 1fr; }
+    /* left: big orange panel */
+    .hero-left { background: var(--orange); padding: 80px 8% 80px 9%; display: flex; flex-direction: column; justify-content: center; position: relative; overflow: hidden; }
+    .hero-left::before { content: 'ORENGE KOP'; font-family: 'Bebas Neue', sans-serif; font-size: 18vw; color: rgba(255,255,255,.06); position: absolute; right: -8%; top: 50%; transform: translateY(-50%); white-space: nowrap; pointer-events: none; line-height: 1; }
+    .hero-eyebrow { font-size: 11px; letter-spacing: .28em; color: rgba(255,255,255,.7); margin-bottom: 24px; display: flex; align-items: center; gap: 12px; }
+    .hero-eyebrow::before { content: ''; width: 32px; height: 1px; background: rgba(255,255,255,.5); }
+    h1.hero-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(4.5rem, 10vw, 9rem); line-height: .95; letter-spacing: .04em; color: #fff; margin-bottom: 32px; }
+    .hero-sub { font-size: 14px; line-height: 2; color: rgba(255,255,255,.75); max-width: 320px; margin-bottom: 40px; }
+    .btn-white { display: inline-flex; align-items: center; gap: 14px; font-size: 11px; letter-spacing: .22em; background: #fff; color: var(--orange); padding: 16px 32px; text-decoration: none; font-family: inherit; transition: .3s; }
+    .btn-white:hover { background: var(--black); color: #fff; }
+    /* right: photo */
+    .hero-right { position: relative; overflow: hidden; }
+    .hero-right img { width: 100%; height: 100%; object-fit: cover; filter: brightness(.75); }
+    /* orange stripe overlay top-left */
+    .hero-right::before { content: ''; position: absolute; top: 0; left: 0; width: 6px; height: 100%; background: var(--orange); z-index: 1; }
+    /* stats bottom */
+    .hero-stats { position: absolute; bottom: 0; left: 0; right: 0; background: rgba(14,10,6,.7); display: flex; z-index: 2; }
+    .stat { flex: 1; padding: 18px 20px; border-right: 1px solid var(--line-light); }
+    .stat:last-child { border-right: none; }
+    .stat dt { font-size: 9px; letter-spacing: .24em; color: var(--orange); margin-bottom: 4px; }
+    .stat dd { font-size: 13px; font-weight: 300; }
+
+    /* ── MARQUEE ── */
+    .marquee { background: var(--off-black); overflow: hidden; white-space: nowrap; padding: 16px 0; border-top: 1px solid var(--line-light); border-bottom: 1px solid var(--line-light); }
+    .marquee-inner { display: inline-flex; animation: scroll 22s linear infinite; }
+    .marquee span { font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem; letter-spacing: .14em; color: var(--orange); margin: 0 28px; }
+    .marquee .dot { color: rgba(250,246,240,.2); }
+    @keyframes scroll { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+    /* ── CONCEPT ── */
+    #concept { display: grid; grid-template-columns: 1fr 1fr; min-height: 80vh; }
+    .cpt-photo { position: relative; overflow: hidden; }
+    .cpt-photo img { width: 100%; height: 100%; object-fit: cover; filter: brightness(.6); }
+    /* big number overlay */
+    .cpt-photo .num-overlay { position: absolute; bottom: 24px; left: 24px; font-family: 'Bebas Neue', sans-serif; font-size: 9rem; line-height: 1; color: rgba(232,95,24,.7); }
+    .cpt-text { background: var(--off-black); padding: 10% 9%; display: flex; flex-direction: column; justify-content: center; }
+    .cpt-label { font-size: 10px; letter-spacing: .3em; color: var(--orange); margin-bottom: 20px; display: flex; align-items: center; gap: 12px; }
+    .cpt-label::before { content: ''; width: 28px; height: 2px; background: var(--orange); }
+    .cpt-text h2 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(3rem, 5vw, 5rem); letter-spacing: .04em; line-height: 1.05; margin-bottom: 32px; }
+    .cpt-text h2 em { color: var(--orange); font-style: normal; }
+    .cpt-text p { font-size: 13px; line-height: 2.2; color: var(--muted); margin-bottom: 16px; }
+    .cpt-text strong { color: var(--white); font-weight: 300; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+    .bdg { font-size: 10px; letter-spacing: .16em; background: var(--orange); color: #fff; padding: 7px 16px; }
+
+    /* ── MENU ── */
+    #menu { background: var(--black); padding: 100px 0; }
+    .menu-top { padding: 0 9% 56px; display: flex; align-items: flex-end; justify-content: space-between; }
+    .menu-top h2 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(3rem, 6vw, 5.5rem); letter-spacing: .04em; }
+    .menu-top p { font-size: 12px; color: var(--muted); line-height: 1.8; max-width: 200px; }
+    /* horizontal scroll cards */
+    .menu-scroller { display: flex; gap: 3px; overflow-x: auto; padding: 0 9%; scroll-snap-type: x mandatory; }
+    .menu-scroller::-webkit-scrollbar { height: 3px; }
+    .menu-scroller::-webkit-scrollbar-track { background: var(--off-black); }
+    .menu-scroller::-webkit-scrollbar-thumb { background: var(--orange); }
+    .mcard { flex-shrink: 0; width: 280px; background: var(--off-black); scroll-snap-align: start; position: relative; overflow: hidden; }
+    .mcard-photo { height: 200px; overflow: hidden; }
+    .mcard-photo img { width: 100%; height: 100%; object-fit: cover; filter: brightness(.7); transition: transform .6s ease, filter .5s; }
+    .mcard:hover .mcard-photo img { transform: scale(1.07); filter: brightness(.85); }
+    /* orange number */
+    .mcard-n { position: absolute; top: 12px; left: 16px; font-family: 'Bebas Neue', sans-serif; font-size: 2.5rem; color: rgba(232,95,24,.8); z-index: 1; line-height: 1; }
+    .mcard-body { padding: 24px 22px 28px; }
+    .mcard-cat { font-size: 9px; letter-spacing: .28em; color: var(--orange); margin-bottom: 8px; }
+    .mcard-name { font-family: 'Noto Serif JP', serif; font-size: 1.1rem; font-weight: 300; margin-bottom: 10px; }
+    .mcard-desc { font-size: 12px; color: var(--muted); line-height: 1.9; }
+
+    /* ── GALLERY ── */
+    #gallery { background: var(--off-black); }
+    .gallery-header { background: var(--orange); padding: 52px 9%; display: flex; align-items: center; justify-content: space-between; }
+    .gallery-header h2 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.5rem, 5vw, 4.5rem); color: #fff; letter-spacing: .06em; }
+    .gallery-header p { font-size: 12px; color: rgba(255,255,255,.72); letter-spacing: .1em; }
+    .gallery-bento { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 300px 220px; gap: 3px; }
+    .gb { overflow: hidden; position: relative; }
+    .gb img { width: 100%; height: 100%; object-fit: cover; filter: brightness(.65); transition: transform .7s ease, filter .5s; }
+    .gb:hover img { transform: scale(1.05); filter: brightness(.82); }
+    .gb::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(14,10,6,.5) 0%, transparent 50%); }
+    .gb:nth-child(1) { grid-row: 1 / 3; }
+
+    /* ── ACCESS ── */
+    #access { display: grid; grid-template-columns: 1fr 1fr; }
+    .acc-left { background: var(--orange); padding: 80px 8%; display: flex; flex-direction: column; justify-content: center; }
+    .acc-left h2 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(3rem, 5vw, 5rem); color: #fff; letter-spacing: .04em; line-height: 1.05; margin-bottom: 44px; }
+    .acc-table { list-style: none; }
+    .acc-table li { display: flex; gap: 20px; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.2); font-size: 13px; }
+    .acc-table li .lbl { font-size: 9px; letter-spacing: .22em; color: rgba(255,255,255,.65); width: 64px; flex-shrink: 0; padding-top: 3px; }
+    .acc-table li .val { color: rgba(255,255,255,.9); line-height: 1.8; }
+    .acc-table li strong { color: #fff; font-weight: 300; display: block; }
+    .acc-right { background: var(--black); padding: 80px 8%; display: flex; flex-direction: column; justify-content: center; }
+    .acc-right h3 { font-family: 'Bebas Neue', sans-serif; font-size: 2.2rem; letter-spacing: .06em; color: var(--orange); margin-bottom: 32px; }
+    .form-row { margin-bottom: 20px; }
+    .form-row label { font-size: 10px; letter-spacing: .2em; color: var(--orange); display: block; margin-bottom: 6px; }
+    .form-row input, .form-row textarea { width: 100%; background: var(--off-black); border: 1px solid var(--line-light); padding: 12px 14px; font-size: 13px; color: var(--white); font-family: inherit; outline: none; transition: border-color .3s; }
+    .form-row input:focus, .form-row textarea:focus { border-color: var(--orange); }
+    .form-row textarea { resize: none; height: 80px; }
+    .btn-orange { width: 100%; background: var(--orange); color: #fff; border: none; padding: 18px; font-size: 11px; letter-spacing: .22em; cursor: pointer; font-family: inherit; transition: background .3s; margin-top: 8px; }
+    .btn-orange:hover { background: var(--orange-dk); }
+
+    /* ── FOOTER ── */
+    footer { background: var(--off-black); border-top: 1px solid var(--line-light); padding: 40px 9%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    footer .logo { font-family: 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: .18em; color: rgba(232,95,24,.4); }
+    footer ul { display: flex; gap: 24px; list-style: none; }
+    footer ul a { font-size: 11px; color: var(--muted); text-decoration: none; letter-spacing: .1em; transition: color .3s; }
+    footer ul a:hover { color: var(--orange); }
+    footer p { font-size: 11px; color: rgba(250,246,240,.2); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 860px) {
+      nav { padding: 0 24px; }
+      .nav-links { display: none; }
+      #hero { grid-template-columns: 1fr; }
+      .hero-left { min-height: 60vh; }
+      .hero-right { min-height: 55vw; }
+      #concept { grid-template-columns: 1fr; }
+      .cpt-photo { min-height: 320px; }
+      .menu-top { flex-direction: column; gap: 12px; align-items: flex-start; }
+      .menu-scroller { padding: 0 6%; }
+      .gallery-bento { grid-template-columns: 1fr 1fr; grid-template-rows: 220px 200px 200px; }
+      .gb:nth-child(1) { grid-column: 1 / 3; grid-row: 1; }
+      #access { grid-template-columns: 1fr; }
+      footer { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 480px) {
+      .gallery-bento { grid-template-columns: 1fr; grid-template-rows: repeat(5, 200px); }
+      .gb:nth-child(1) { grid-column: 1; grid-row: 1; }
+      .hero-stats { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<div style="position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:999;background:rgba(232,95,24,.9);color:#fff;font-size:10px;letter-spacing:.2em;padding:5px 18px;">CONCEPT C — ボールドオレンジ</div>
+
+<nav>
+  <a href="#" class="logo">ORENGE KOP</a>
+  <ul class="nav-links">
+    <li><a href="#concept">コンセプト</a></li>
+    <li><a href="#menu">メニュー</a></li>
+    <li><a href="#gallery">ギャラリー</a></li>
+    <li><a href="#access">アクセス</a></li>
+  </ul>
+  <button class="nav-btn">予　約</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">DINING BAR · 南青山</p>
+    <h1 class="hero-title">DRINK.<br>EAT.<br>AGAIN.</h1>
+    <p class="hero-sub">食も酒も、本気で楽しむ夜。<br>表参道から5分の大人のダイニングバー。</p>
+    <a href="#concept" class="btn-white">詳しく見る</a>
+  </div>
+  <div class="hero-right">
+    <img src="images/internal.png" alt="店内">
+    <dl class="hero-stats">
+      <div class="stat"><dt>OPEN</dt><dd>17:00〜</dd></div>
+      <div class="stat"><dt>ACCESS</dt><dd>外苑前 5分</dd></div>
+      <div class="stat"><dt>SEATS</dt><dd>〜40名</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-inner">
+    <span>DINING BAR</span><span class="dot">●</span>
+    <span>ORENGE KOP</span><span class="dot">●</span>
+    <span>南青山 · 表参道</span><span class="dot">●</span>
+    <span>CRAFT COCKTAIL</span><span class="dot">●</span>
+    <span>SEASONAL FOOD</span><span class="dot">●</span>
+    <span>BARREL AGED</span><span class="dot">●</span>
+    <span>DINING BAR</span><span class="dot">●</span>
+    <span>ORENGE KOP</span><span class="dot">●</span>
+    <span>南青山 · 表参道</span><span class="dot">●</span>
+    <span>CRAFT COCKTAIL</span><span class="dot">●</span>
+    <span>SEASONAL FOOD</span><span class="dot">●</span>
+    <span>BARREL AGED</span><span class="dot">●</span>
+  </div>
+</div>
+
+<!-- CONCEPT -->
+<section id="concept">
+  <div class="cpt-photo">
+    <img src="images/internal.png" alt="店内">
+    <span class="num-overlay">01</span>
+  </div>
+  <div class="cpt-text">
+    <p class="cpt-label">OUR CONCEPT</p>
+    <h2>食べて、<br>飲んで、<br><em>また来る</em>。</h2>
+    <p>愛知の漁師の息子と静岡の柑橘農家の娘がつくる、<strong>産地直送の素材</strong>が生きるダイニングバー。</p>
+    <p>みかん果皮を樽熟成したオリジナルハイボール、旬のフルーツを使った創作小皿。食事も、お酒も、どちらも本気。</p>
+    <div class="badge-row">
+      <span class="bdg">産地直送</span>
+      <span class="bdg">ダイニングバー</span>
+      <span class="bdg">樽熟成</span>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="menu-top">
+    <h2>MENU</h2>
+    <p>厳選した素材と<br>バーテンダーの技</p>
+  </div>
+  <div class="menu-scroller">
+    <div class="mcard">
+      <div class="mcard-photo"><img src="images/beer.png" alt="ビール"></div>
+      <span class="mcard-n">01</span>
+      <div class="mcard-body">
+        <p class="mcard-cat">DRAFT BEER</p>
+        <h3 class="mcard-name">クラフトドラフト</h3>
+        <p class="mcard-desc">Carlsberg & Tokyo Craft Pale Ale。夜の一杯目に。</p>
+      </div>
+    </div>
+    <div class="mcard">
+      <div class="mcard-photo"><img src="images/fruitdrink.png" alt="ハイボール"></div>
+      <span class="mcard-n">02</span>
+      <div class="mcard-body">
+        <p class="mcard-cat">SIGNATURE</p>
+        <h3 class="mcard-name">オレンジハイボール</h3>
+        <p class="mcard-desc">みかん果皮を樽で熟成。ここだけの一杯。</p>
+      </div>
+    </div>
+    <div class="mcard">
+      <div class="mcard-photo"><img src="images/alkohol.png" alt="クラフトドリンク"></div>
+      <span class="mcard-n">03</span>
+      <div class="mcard-body">
+        <p class="mcard-cat">CRAFT DRINKS</p>
+        <h3 class="mcard-name">自家製ドリンク</h3>
+        <p class="mcard-desc">ジンジャーエール・コーラ・トニックウォーター。</p>
+      </div>
+    </div>
+    <div class="mcard">
+      <div class="mcard-photo"><img src="images/server.png" alt="樽"></div>
+      <span class="mcard-n">04</span>
+      <div class="mcard-body">
+        <p class="mcard-cat">BARREL AGED</p>
+        <h3 class="mcard-name">樽熟成セレクション</h3>
+        <p class="mcard-desc">時間が生む深み。厳選ウイスキーと自家樽熟成。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="gallery-header">
+    <h2>SPACE &amp; DRINKS</h2>
+    <p>洗練された夜の空間</p>
+  </div>
+  <div class="gallery-bento">
+    <div class="gb"><img src="images/internal.png" alt="店内"></div>
+    <div class="gb"><img src="images/fruitdrink.png" alt="カクテル"></div>
+    <div class="gb"><img src="images/server.png" alt="樽"></div>
+    <div class="gb"><img src="images/beer.png" alt="ビール"></div>
+    <div class="gb"><img src="images/alkohol.png" alt="ドリンク"></div>
+  </div>
+</section>
+
+<!-- ACCESS -->
+<section id="access">
+  <div class="acc-left">
+    <h2>COME<br>VISIT<br>US.</h2>
+    <ul class="acc-table">
+      <li><span class="lbl">営業</span><span class="val"><strong>平日 17:00 – 03:00</strong>金土祝前 14:00 – 03:00</span></li>
+      <li><span class="lbl">定休</span><span class="val">月曜日</span></li>
+      <li><span class="lbl">住所</span><span class="val">東京都港区南青山 3-2-7<br>外苑前駅 徒歩5分</span></li>
+      <li><span class="lbl">TEL</span><span class="val">03-6820-2322</span></li>
+      <li><span class="lbl">席数</span><span class="val">着席30名 / 立食40名（貸切可）</span></li>
+    </ul>
+  </div>
+  <div class="acc-right">
+    <h3>CONTACT</h3>
+    <div class="form-row"><label>お名前</label><input type="text" placeholder="山田 太郎"></div>
+    <div class="form-row"><label>メールアドレス</label><input type="email" placeholder="example@email.com"></div>
+    <div class="form-row"><label>ご要望・ご予約内容</label><textarea placeholder="ご自由にお書きください"></textarea></div>
+    <button class="btn-orange">送　信</button>
+  </div>
+</section>
+
+<footer>
+  <span class="logo">ORENGE KOP</span>
+  <ul><li><a href="#">コンセプト</a></li><li><a href="#">メニュー</a></li><li><a href="#">アクセス</a></li><li><a href="#">採用</a></li></ul>
+  <p>© 2025 ORENGE KOP</p>
+</footer>
+
+</body>
+</html>

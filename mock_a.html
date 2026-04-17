@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ORENGE KOP — Concept A: 深夜の表参道</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@200;300;400&family=Noto+Sans+JP:wght@200;300;400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #090704;
+      --surface: #120e09;
+      --orange: #e07830;
+      --orange-dk: #b85f20;
+      --gold: #c4a06a;
+      --cream: #ede5d0;
+      --muted: #7a7060;
+      --line: rgba(196,160,106,.18);
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--cream); font-family: 'Noto Sans JP', sans-serif; font-weight: 200; overflow-x: hidden; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; inset: 0 0 auto 0; z-index: 200;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 24px 52px;
+      background: linear-gradient(to bottom, rgba(9,7,4,.85) 0%, transparent 100%);
+    }
+    .logo { font-family: 'Cormorant Garamond', serif; font-size: 16px; letter-spacing: .38em; color: var(--cream); text-decoration: none; }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a { font-size: 11px; letter-spacing: .18em; color: var(--muted); text-decoration: none; transition: color .3s; }
+    .nav-links a:hover { color: var(--cream); }
+    .nav-btn { font-size: 10px; letter-spacing: .22em; border: 1px solid var(--orange); color: var(--orange); background: none; padding: 10px 22px; cursor: pointer; font-family: inherit; transition: .3s; }
+    .nav-btn:hover { background: var(--orange); color: #fff; }
+
+    /* ── HERO ── */
+    #hero { height: 100vh; min-height: 680px; position: relative; overflow: hidden; display: flex; align-items: center; }
+    .hero-bg { position: absolute; inset: 0; }
+    .hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; filter: brightness(.45) saturate(.8); }
+    .hero-bg::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(105deg, rgba(9,7,4,.9) 0%, rgba(9,7,4,.5) 55%, rgba(9,7,4,.75) 100%);
+    }
+    /* vertical label right */
+    .hero-vtext { position: absolute; right: 44px; top: 50%; transform: translateY(-50%) rotate(180deg); writing-mode: vertical-lr; font-size: 10px; letter-spacing: .3em; color: var(--muted); }
+    .hero-content { position: relative; z-index: 2; padding: 0 10% 0 9%; }
+    .hero-tag { display: flex; align-items: center; gap: 16px; font-size: 10px; letter-spacing: .32em; color: var(--orange); margin-bottom: 28px; }
+    .hero-tag::before { content: ''; width: 40px; height: 1px; background: var(--orange); }
+    h1.hero-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(3.8rem, 9vw, 8.5rem); font-weight: 300; line-height: 1.02; letter-spacing: .02em; margin-bottom: 36px; }
+    h1.hero-title em { font-style: italic; color: var(--orange); }
+    .hero-body { font-size: 13px; line-height: 2.1; color: var(--muted); max-width: 320px; margin-bottom: 44px; }
+    .btn-outline { display: inline-flex; align-items: center; gap: 14px; font-size: 11px; letter-spacing: .22em; color: var(--cream); text-decoration: none; padding: 16px 32px; border: 1px solid var(--line); transition: border-color .3s, color .3s; }
+    .btn-outline:hover { border-color: var(--orange); color: var(--orange); }
+    .scroll-hint { position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 10px; z-index: 2; }
+    .scroll-hint span { font-size: 9px; letter-spacing: .3em; color: var(--muted); }
+    .scroll-hint::after { content: ''; width: 1px; height: 36px; background: linear-gradient(to bottom, var(--gold), transparent); animation: drop 2s ease-in-out infinite; }
+    @keyframes drop { 0%,100%{opacity:.3;transform:scaleY(0);transform-origin:top} 60%{opacity:1;transform:scaleY(1)} }
+
+    /* ── CONCEPT ── */
+    #concept { display: grid; grid-template-columns: 1fr 1fr; min-height: 85vh; }
+    .concept-photo { position: relative; overflow: hidden; }
+    .concept-photo img { width: 100%; height: 100%; object-fit: cover; filter: brightness(.7) saturate(.85); transition: transform 7s ease; }
+    .concept-photo:hover img { transform: scale(1.04); }
+    .concept-photo::before { content: ''; position: absolute; right: 0; top: 10%; bottom: 10%; width: 3px; background: var(--orange); opacity: .6; z-index: 1; }
+    .concept-body { background: var(--surface); padding: 10% 9% 10% 8%; display: flex; flex-direction: column; justify-content: center; position: relative; overflow: hidden; }
+    .ghost-num { position: absolute; right: -20px; top: -40px; font-family: 'Cormorant Garamond', serif; font-size: 18rem; color: rgba(196,160,106,.04); font-weight: 300; line-height: 1; pointer-events: none; }
+    .eyebrow { display: flex; align-items: center; gap: 14px; font-size: 10px; letter-spacing: .3em; color: var(--orange); margin-bottom: 24px; }
+    .eyebrow::before { content: ''; width: 26px; height: 1px; background: var(--orange); }
+    .concept-body h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 300; line-height: 1.35; margin-bottom: 32px; }
+    .concept-body p { font-size: 13px; line-height: 2.3; color: var(--muted); margin-bottom: 16px; }
+    .concept-body strong { color: var(--cream); font-weight: 300; }
+    .tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+    .tag { font-size: 10px; letter-spacing: .18em; color: var(--gold); border: 1px solid var(--line); padding: 7px 16px; }
+
+    /* ── QUOTE ── */
+    #quote-bar { background: var(--orange); padding: 72px 8%; text-align: center; position: relative; overflow: hidden; }
+    #quote-bar::before { content: '"'; font-family: 'Cormorant Garamond', serif; font-size: 30rem; color: rgba(9,7,4,.07); position: absolute; top: -30%; right: 3%; line-height: 1; pointer-events: none; }
+    #quote-bar blockquote { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.6rem, 3.5vw, 3rem); font-style: italic; font-weight: 300; color: var(--bg); max-width: 860px; margin: 0 auto; line-height: 1.5; }
+    #quote-bar cite { display: block; margin-top: 20px; font-style: normal; font-size: 10px; letter-spacing: .24em; color: rgba(9,7,4,.5); }
+
+    /* ── MENU ── */
+    #menu { padding: 120px 0; background: var(--bg); }
+    .menu-head { padding: 0 9% 68px; display: flex; justify-content: space-between; align-items: flex-end; }
+    .menu-head h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.2rem, 4.5vw, 3.8rem); font-weight: 300; }
+    .menu-head p { font-size: 12px; color: var(--muted); line-height: 1.8; max-width: 220px; }
+    .menu-item { display: grid; grid-template-columns: 72px 1fr 160px; align-items: center; padding: 0 9%; border-top: 1px solid var(--line); min-height: 110px; transition: background .3s; cursor: default; }
+    .menu-item:last-child { border-bottom: 1px solid var(--line); }
+    .menu-item:hover { background: rgba(224,120,48,.04); }
+    .menu-num { font-family: 'Cormorant Garamond', serif; font-size: 11px; letter-spacing: .22em; color: var(--orange); }
+    .menu-text { padding: 32px 0; }
+    .menu-cat { font-size: 9px; letter-spacing: .3em; color: var(--muted); margin-bottom: 6px; }
+    .menu-name { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.3rem, 2.2vw, 1.9rem); font-weight: 300; }
+    .menu-desc { font-size: 12px; color: var(--muted); margin-top: 6px; line-height: 1.8; }
+    .menu-thumb { position: relative; overflow: hidden; height: 80px; justify-self: end; }
+    .menu-thumb img { width: 130px; height: 100%; object-fit: cover; filter: brightness(.65); transition: filter .4s; }
+    .menu-item:hover .menu-thumb img { filter: brightness(.85); }
+
+    /* ── GALLERY ── */
+    #gallery { background: var(--surface); padding: 100px 0; }
+    .gallery-head { padding: 0 9% 56px; }
+    .gallery-head h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 4vw, 3.4rem); font-weight: 300; }
+    .gallery-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 380px 240px; gap: 4px; padding: 0 9%; }
+    .gp { position: relative; overflow: hidden; }
+    .gp img { width: 100%; height: 100%; object-fit: cover; filter: brightness(.65) saturate(.85); transition: transform .8s ease, filter .5s; }
+    .gp:hover img { transform: scale(1.05); filter: brightness(.8) saturate(1); }
+    .gp::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(9,7,4,.35) 0%, transparent 55%); pointer-events: none; }
+    .gp:nth-child(1) { grid-row: 1 / 3; }
+
+    /* ── ACCESS ── */
+    #access { display: grid; grid-template-columns: 1fr 1fr; min-height: 80vh; }
+    .acc-map { background: #0c0a07; position: relative; display: flex; align-items: center; justify-content: center; }
+    .acc-map::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, transparent 0, transparent 47px, rgba(196,160,106,.05) 47px, rgba(196,160,106,.05) 48px), repeating-linear-gradient(90deg, transparent 0, transparent 47px, rgba(196,160,106,.05) 47px, rgba(196,160,106,.05) 48px); }
+    .pin-wrap { display: flex; flex-direction: column; align-items: center; gap: 16px; position: relative; z-index: 1; }
+    .pin { width: 16px; height: 16px; background: var(--orange); border-radius: 50%; box-shadow: 0 0 0 8px rgba(224,120,48,.15), 0 0 0 18px rgba(224,120,48,.06); animation: pulse 2.5s ease-in-out infinite; }
+    @keyframes pulse { 0%,100%{box-shadow:0 0 0 8px rgba(224,120,48,.15),0 0 0 18px rgba(224,120,48,.06)} 50%{box-shadow:0 0 0 14px rgba(224,120,48,.2),0 0 0 28px rgba(224,120,48,.08)} }
+    .pin-card { background: rgba(9,7,4,.85); border: 1px solid var(--line); padding: 14px 22px; text-align: center; }
+    .pin-card strong { display: block; font-size: 13px; font-weight: 300; letter-spacing: .1em; margin-bottom: 3px; }
+    .pin-card small { font-size: 11px; color: var(--muted); }
+    .acc-info { background: #f2e8d4; color: var(--bg); padding: 10% 9%; display: flex; flex-direction: column; justify-content: center; }
+    .acc-info .eyebrow { color: #8a6820; }
+    .acc-info .eyebrow::before { background: #8a6820; }
+    .acc-info h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 3vw, 2.8rem); font-weight: 300; margin-bottom: 40px; }
+    dl.info { display: grid; grid-template-columns: auto 1fr; gap: 0; }
+    dl.info dt { font-size: 10px; letter-spacing: .22em; color: #8a6820; padding: 14px 24px 14px 0; border-bottom: 1px solid rgba(138,104,32,.12); display: flex; align-items: center; }
+    dl.info dd { font-size: 13px; line-height: 1.8; color: #2a1e0e; padding: 14px 0; border-bottom: 1px solid rgba(138,104,32,.12); }
+    .btn-fill { display: inline-block; margin-top: 32px; background: var(--orange); color: #fff; padding: 16px 36px; font-size: 11px; letter-spacing: .22em; text-decoration: none; border: none; cursor: pointer; font-family: inherit; transition: background .3s; }
+    .btn-fill:hover { background: var(--orange-dk); }
+
+    /* ── FOOTER ── */
+    footer { background: var(--bg); border-top: 1px solid var(--line); padding: 52px 9% 36px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+    .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 18px; letter-spacing: .3em; color: rgba(196,160,106,.3); }
+    footer p { font-size: 11px; color: rgba(122,112,96,.4); letter-spacing: .06em; }
+    footer ul { display: flex; gap: 24px; list-style: none; }
+    footer ul a { font-size: 11px; color: var(--muted); text-decoration: none; letter-spacing: .08em; transition: color .3s; }
+    footer ul a:hover { color: var(--cream); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 860px) {
+      nav { padding: 18px 24px; }
+      .nav-links { display: none; }
+      #concept { grid-template-columns: 1fr; }
+      .concept-photo { min-height: 320px; }
+      .menu-head { flex-direction: column; gap: 12px; align-items: flex-start; padding: 0 6% 48px; }
+      .menu-item { grid-template-columns: 48px 1fr; padding: 0 6%; }
+      .menu-thumb { display: none; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 220px 220px 180px; padding: 0 6%; }
+      .gp:nth-child(1) { grid-column: 1 / 3; grid-row: 1; }
+      .gp:nth-child(2) { grid-column: 1; grid-row: 2; }
+      .gp:nth-child(3) { grid-column: 2; grid-row: 2; }
+      .gp:nth-child(4) { grid-column: 1; grid-row: 3; }
+      .gp:nth-child(5) { grid-column: 2; grid-row: 3; }
+      #access { grid-template-columns: 1fr; }
+      .acc-map { min-height: 280px; }
+      footer { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 480px) {
+      .gallery-grid { grid-template-columns: 1fr; grid-template-rows: repeat(5, 200px); padding: 0 5%; }
+      .gp:nth-child(1),
+      .gp:nth-child(2),
+      .gp:nth-child(3),
+      .gp:nth-child(4),
+      .gp:nth-child(5) { grid-column: 1; grid-row: auto; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- CONCEPT TAG (dev only) -->
+<div style="position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:999;background:rgba(224,120,48,.9);color:#fff;font-size:10px;letter-spacing:.2em;padding:5px 18px;">CONCEPT A — 深夜の表参道</div>
+
+<nav>
+  <a href="#" class="logo">ORENGE KOP</a>
+  <ul class="nav-links">
+    <li><a href="#concept">コンセプト</a></li>
+    <li><a href="#menu">メニュー</a></li>
+    <li><a href="#gallery">ギャラリー</a></li>
+    <li><a href="#access">アクセス</a></li>
+  </ul>
+  <button class="nav-btn">ご予約</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"><img src="images/internal.png" alt="店内"></div>
+  <span class="hero-vtext">MINAMI-AOYAMA / DINING BAR / EST.2025</span>
+  <div class="hero-content">
+    <p class="hero-tag">DINING BAR · 南青山</p>
+    <h1 class="hero-title">夜が、<br>もっと<em>旨く</em><br>なる場所。</h1>
+    <p class="hero-body">食べて、飲んで、語らう。<br>表参道から5分、大人のためのダイニングバー。</p>
+    <a href="#concept" class="btn-outline">私たちについて</a>
+  </div>
+  <div class="scroll-hint"><span>SCROLL</span></div>
+</section>
+
+<!-- CONCEPT -->
+<section id="concept">
+  <div class="concept-photo"><img src="images/internal.png" alt="店内"></div>
+  <div class="concept-body">
+    <span class="ghost-num">01</span>
+    <p class="eyebrow">OUR CONCEPT</p>
+    <h2>食も酒も、<br>妥協しない<br>ひと皿・一杯。</h2>
+    <p>漁師の息子と柑橘農家の娘が生み出す、<strong>産地直送の素材</strong>で彩る夜のダイニング。</p>
+    <p>旬のフルーツをつかった創作小皿、みかん果皮を漬け込んだ樽熟成ハイボール。ここでしか味わえない組み合わせが、食事の時間をもっと豊かにします。</p>
+    <div class="tags">
+      <span class="tag">産地直送</span>
+      <span class="tag">ダイニングバー</span>
+      <span class="tag">樽熟成</span>
+      <span class="tag">南青山</span>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section id="quote-bar">
+  <blockquote>
+    「お酒に合う料理を、料理に合う酒を。」
+    <cite>— ORENGE KOP</cite>
+  </blockquote>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="menu-head">
+    <div>
+      <p class="eyebrow" style="margin-bottom:16px">MENU</p>
+      <h2>選び抜いた<br>味と一杯</h2>
+    </div>
+    <p>素材のこだわりと<br>バーテンダーの技が<br>交わる品々。</p>
+  </div>
+  <div class="menu-item">
+    <span class="menu-num">01</span>
+    <div class="menu-text">
+      <p class="menu-cat">DRAFT BEER</p>
+      <h3 class="menu-name">クラフトドラフト</h3>
+      <p class="menu-desc">Carlsberg & Tokyo Craft Pale Ale。丁寧に注いだ一杯が夜の扉を開く。</p>
+    </div>
+    <div class="menu-thumb"><img src="images/beer.png" alt="ビール"></div>
+  </div>
+  <div class="menu-item">
+    <span class="menu-num">02</span>
+    <div class="menu-text">
+      <p class="menu-cat">SIGNATURE</p>
+      <h3 class="menu-name">オレンジハイボール</h3>
+      <p class="menu-desc">みかん果皮を樽で熟成した、ORENGE KOP だけの一杯。</p>
+    </div>
+    <div class="menu-thumb"><img src="images/fruitdrink.png" alt="ハイボール"></div>
+  </div>
+  <div class="menu-item">
+    <span class="menu-num">03</span>
+    <div class="menu-text">
+      <p class="menu-cat">CRAFT DRINKS</p>
+      <h3 class="menu-name">自家製ドリンク</h3>
+      <p class="menu-desc">ジンジャーエール・コーラ・トニックウォーター、すべて手づくり。</p>
+    </div>
+    <div class="menu-thumb"><img src="images/alkohol.png" alt="ドリンク"></div>
+  </div>
+  <div class="menu-item">
+    <span class="menu-num">04</span>
+    <div class="menu-text">
+      <p class="menu-cat">SMALL DISHES</p>
+      <h3 class="menu-name">旬の小皿料理</h3>
+      <p class="menu-desc">農業協同組合から届く旬のフルーツを使った、季節の一皿。</p>
+    </div>
+    <div class="menu-thumb"><img src="images/server.png" alt="料理"></div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="gallery-head"><h2>洗練された夜の空間</h2></div>
+  <div class="gallery-grid">
+    <div class="gp"><img src="images/internal.png" alt="店内"></div>
+    <div class="gp"><img src="images/fruitdrink.png" alt="カクテル"></div>
+    <div class="gp"><img src="images/server.png" alt="樽"></div>
+    <div class="gp"><img src="images/beer.png" alt="ビール"></div>
+    <div class="gp"><img src="images/alkohol.png" alt="ドリンク"></div>
+  </div>
+</section>
+
+<!-- ACCESS -->
+<section id="access">
+  <div class="acc-map">
+    <div class="pin-wrap">
+      <div class="pin"></div>
+      <div class="pin-card"><strong>ORENGE KOP</strong><small>南青山 3-2-7</small></div>
+    </div>
+  </div>
+  <div class="acc-info">
+    <p class="eyebrow" style="margin-bottom:24px">ACCESS</p>
+    <h2>お越しください</h2>
+    <dl class="info">
+      <dt>営業</dt><dd>平日 17:00 – 03:00<br>金土祝前 14:00 – 03:00</dd>
+      <dt>定休</dt><dd>月曜日</dd>
+      <dt>住所</dt><dd>東京都港区南青山 3-2-7<br><small style="font-size:11px;color:#8a7060">外苑前駅 徒歩5分</small></dd>
+      <dt>TEL</dt><dd>03-6820-2322</dd>
+      <dt>収容</dt><dd>着席30名 / 立食40名（貸切可）</dd>
+    </dl>
+    <a href="#" class="btn-fill">ご予約・お問い合わせ</a>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-logo">ORENGE KOP</span>
+  <ul><li><a href="#">コンセプト</a></li><li><a href="#">メニュー</a></li><li><a href="#">アクセス</a></li><li><a href="#">採用</a></li></ul>
+  <p>© 2025 ORENGE KOP</p>
+</footer>
+
+</body>
+</html>

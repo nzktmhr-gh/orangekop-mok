@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ORENGE KOP — デザイン提案 3案</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@200;300;400&family=Cormorant+Garamond:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #0e0a06; color: #e8dfc8; font-family: 'Noto Sans JP', sans-serif; font-weight: 300; padding: 60px 5%; }
+    header { text-align: center; margin-bottom: 64px; }
+    header p { font-size: 11px; letter-spacing: .28em; color: #c8963a; margin-bottom: 16px; }
+    header h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 300; margin-bottom: 16px; }
+    header small { font-size: 12px; color: #7a7060; line-height: 1.8; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .card { background: #14100a; border: 1px solid rgba(200,150,58,.15); overflow: hidden; }
+    .card-header { padding: 24px 24px 20px; border-bottom: 1px solid rgba(200,150,58,.1); }
+    .card-header .plan { font-size: 10px; letter-spacing: .28em; color: #c8963a; margin-bottom: 8px; }
+    .card-header h2 { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 300; margin-bottom: 6px; }
+    .card-header p { font-size: 12px; color: #7a7060; line-height: 1.7; }
+    /* color swatch bar */
+    .swatch { display: flex; height: 6px; }
+    .swatch span { flex: 1; }
+    .card-features { padding: 20px 24px; }
+    .card-features ul { list-style: none; }
+    .card-features li { font-size: 12px; color: #7a7060; padding: 8px 0; border-bottom: 1px solid rgba(200,150,58,.07); display: flex; align-items: flex-start; gap: 10px; line-height: 1.6; }
+    .card-features li::before { content: '—'; color: #c8963a; flex-shrink: 0; font-size: 10px; margin-top: 3px; }
+    .card-cta { padding: 20px 24px 28px; }
+    .card-cta a { display: block; text-align: center; padding: 14px; font-size: 11px; letter-spacing: .2em; text-decoration: none; transition: .3s; }
+    /* A */
+    .card-a .swatch-a { background: #090704; }
+    .card-a .swatch-b { background: #e07830; }
+    .card-a .swatch-c { background: #c4a06a; }
+    .card-a .swatch-d { background: #ede5d0; }
+    .card-a .card-cta a { background: transparent; border: 1px solid rgba(224,120,48,.5); color: #e07830; }
+    .card-a .card-cta a:hover { background: #e07830; color: #fff; }
+    /* B */
+    .card-b .swatch-a { background: #faf6f0; }
+    .card-b .swatch-b { background: #e05f18; }
+    .card-b .swatch-c { background: #1e160a; }
+    .card-b .swatch-d { background: #e8dece; }
+    .card-b .card-cta a { background: #e05f18; color: #fff; }
+    .card-b .card-cta a:hover { background: #c04c0e; }
+    /* C */
+    .card-c .swatch-a { background: #e85f18; }
+    .card-c .swatch-b { background: #0e0a06; }
+    .card-c .swatch-c { background: #1a1208; }
+    .card-c .swatch-d { background: #faf6f0; }
+    .card-c .card-cta a { background: #e85f18; color: #fff; }
+    .card-c .card-cta a:hover { background: #c04c0e; }
+    footer { margin-top: 52px; text-align: center; font-size: 11px; color: #3a3020; letter-spacing: .08em; }
+    @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<header>
+  <p>ORENGE KOP — WEBSITE PROPOSAL</p>
+  <h1>デザイン提案 3案</h1>
+  <small>コンセプト：ダイニングバー / オレンジ / 表参道 / お酒と食事</small>
+</header>
+
+<div class="grid">
+  <!-- A -->
+  <div class="card card-a">
+    <div class="swatch"><span class="swatch-a"></span><span class="swatch-b"></span><span class="swatch-c"></span><span class="swatch-d"></span></div>
+    <div class="card-header">
+      <p class="plan">CONCEPT A</p>
+      <h2>深夜の表参道</h2>
+      <p>ダークラグジュアリー。洗練された大人の空間を前面に押し出したスタイル。</p>
+    </div>
+    <div class="card-features">
+      <ul>
+        <li>背景：漆黒＋ゴールドアクセント</li>
+        <li>タイポ：大型セリフ体、縦書きサイドテキスト</li>
+        <li>レイアウト：2分割コンセプト、番号付きメニューリスト</li>
+        <li>雰囲気：The Macallan / Death&amp;Co 参考</li>
+        <li>ターゲット：30代以上、高級感を求める層</li>
+      </ul>
+    </div>
+    <div class="card-cta"><a href="mock_a.html" target="_blank">このデザインを見る →</a></div>
+  </div>
+
+  <!-- B -->
+  <div class="card card-b">
+    <div class="swatch"><span class="swatch-a"></span><span class="swatch-b"></span><span class="swatch-c"></span><span class="swatch-d"></span></div>
+    <div class="card-header">
+      <p class="plan">CONCEPT B</p>
+      <h2>表参道テラスダイニング</h2>
+      <p>明るく温かみのある表参道らしいスタイル。おしゃれで入りやすい印象。</p>
+    </div>
+    <div class="card-features">
+      <ul>
+        <li>背景：クリーム／ウォームホワイト</li>
+        <li>タイポ：Playfair Display、優雅な印象</li>
+        <li>レイアウト：左右2分割ヒーロー、カード型メニュー</li>
+        <li>雰囲気：おしゃれな表参道カフェ・ダイニング参考</li>
+        <li>ターゲット：20〜40代、デート・女子会需要</li>
+      </ul>
+    </div>
+    <div class="card-cta"><a href="mock_b.html" target="_blank">このデザインを見る →</a></div>
+  </div>
+
+  <!-- C -->
+  <div class="card card-c">
+    <div class="swatch"><span class="swatch-a"></span><span class="swatch-b"></span><span class="swatch-c"></span><span class="swatch-d"></span></div>
+    <div class="card-header">
+      <p class="plan">CONCEPT C</p>
+      <h2>ボールドオレンジ</h2>
+      <p>オレンジを背景色にまで使った大胆なデザイン。活気と個性を全面に。</p>
+    </div>
+    <div class="card-features">
+      <ul>
+        <li>背景：オレンジ＋漆黒の強コントラスト</li>
+        <li>タイポ：Bebas Neue、英字ディスプレイ体</li>
+        <li>レイアウト：横スクロールメニュー、マーキー帯</li>
+        <li>雰囲気：モダンNYCバー、グラフィック系参考</li>
+        <li>ターゲット：20〜35代、SNS映え意識の高い層</li>
+      </ul>
+    </div>
+    <div class="card-cta"><a href="mock_c.html" target="_blank">このデザインを見る →</a></div>
+  </div>
+</div>
+
+<footer>© 2025 ORENGE KOP — Design Proposal</footer>
+</body>
+</html>
